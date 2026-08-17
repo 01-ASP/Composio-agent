@@ -1,0 +1,1568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Composio — AI Product Ops Research</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Inter, Arial, sans-serif;
+      background: #f6f7fb;
+      color: #15171a;
+      line-height: 1.55;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: auto;
+      padding: 32px 24px 70px;
+    }
+
+    /* HERO */
+    .hero {
+      background: #111827;
+      color: white;
+      border-radius: 24px;
+      padding: 46px;
+      margin-bottom: 30px;
+    }
+
+    .eyebrow {
+      color: #a5b4fc;
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+
+    h1 {
+      font-size: 44px;
+      line-height: 1.08;
+      margin: 12px 0 16px;
+      max-width: 850px;
+    }
+
+    .hero p {
+      color: #d1d5db;
+      font-size: 17px;
+      max-width: 850px;
+    }
+
+    .buttons {
+      margin-top: 24px;
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .button {
+      padding: 11px 17px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .primary {
+      background: white;
+      color: #111827;
+    }
+
+    .secondary {
+      border: 1px solid #4b5563;
+      color: white;
+    }
+
+    /* SECTIONS */
+
+    section {
+      margin-top: 30px;
+    }
+
+    h2 {
+      font-size: 25px;
+      margin-bottom: 8px;
+    }
+
+    h3 {
+      margin-top: 0;
+    }
+
+    .intro {
+      color: #626a73;
+      margin-top: 0;
+    }
+
+    /* CARDS */
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    .card {
+      background: white;
+      border: 1px solid #e5e7eb;
+      border-radius: 17px;
+      padding: 21px;
+    }
+
+    .number {
+      font-size: 31px;
+      font-weight: 850;
+    }
+
+    .label {
+      color: #626a73;
+      font-size: 13px;
+      margin-top: 3px;
+    }
+
+    .green {
+      color: #16803c;
+    }
+
+    .red {
+      color: #b42318;
+    }
+
+    .orange {
+      color: #b45309;
+    }
+
+    /* INSIGHTS */
+
+    .insights {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .insight {
+      background: white;
+      border: 1px solid #e5e7eb;
+      border-radius: 17px;
+      padding: 21px;
+    }
+
+    .insight strong {
+      display: block;
+      margin-bottom: 7px;
+      font-size: 16px;
+    }
+
+    .insight span {
+      color: #626a73;
+      font-size: 14px;
+    }
+
+    /* TWO COLUMNS */
+
+    .two-column {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .panel {
+      background: white;
+      border: 1px solid #e5e7eb;
+      border-radius: 18px;
+      padding: 23px;
+    }
+
+    /* BARS */
+
+    .bar-row {
+      margin: 15px 0;
+    }
+
+    .bar-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 14px;
+      margin-bottom: 6px;
+    }
+
+    .bar {
+      height: 9px;
+      background: #edf0f3;
+      border-radius: 20px;
+      overflow: hidden;
+    }
+
+    .fill {
+      height: 100%;
+      background: #635bff;
+      border-radius: 20px;
+    }
+
+    /* TABLE */
+
+    .table-wrapper {
+      overflow-x: auto;
+      background: white;
+      border: 1px solid #e5e7eb;
+      border-radius: 17px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 850px;
+    }
+
+    th,
+    td {
+      padding: 12px 13px;
+      border-bottom: 1px solid #e5e7eb;
+      text-align: left;
+      font-size: 13px;
+      vertical-align: top;
+    }
+
+    th {
+      background: #f9fafb;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* BADGES */
+
+    .badge {
+      display: inline-block;
+      padding: 4px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .badge-green {
+      background: #ecfdf3;
+      color: #067647;
+    }
+
+    .badge-orange {
+      background: #fff7ed;
+      color: #b54708;
+    }
+
+    .badge-red {
+      background: #fef3f2;
+      color: #b42318;
+    }
+
+    .badge-purple {
+      background: #eef2ff;
+      color: #4338ca;
+    }
+
+    /* WORKFLOW */
+
+    .workflow {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+    }
+
+    .step {
+      background: white;
+      border: 1px solid #e5e7eb;
+      border-radius: 15px;
+      padding: 18px;
+    }
+
+    .step-number {
+      width: 29px;
+      height: 29px;
+      border-radius: 50%;
+      background: #ede9fe;
+      color: #4c1d95;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .step strong {
+      display: block;
+      margin-bottom: 5px;
+    }
+
+    .step span {
+      color: #626a73;
+      font-size: 13px;
+    }
+
+    /* NOTE */
+
+    .note {
+      background: #fffbeb;
+      border: 1px solid #fcd34d;
+      color: #78350f;
+      border-radius: 14px;
+      padding: 16px;
+      margin-top: 15px;
+    }
+
+    .success-note {
+      background: #ecfdf3;
+      border: 1px solid #a7f3d0;
+      color: #065f46;
+      border-radius: 14px;
+      padding: 16px;
+      margin-top: 15px;
+    }
+
+    /* CODE */
+
+    pre {
+      background: #111827;
+      color: #e5e7eb;
+      border-radius: 14px;
+      padding: 20px;
+      overflow-x: auto;
+      font-size: 12px;
+    }
+
+    /* FOOTER */
+
+    footer {
+      margin-top: 40px;
+      text-align: center;
+      color: #6b7280;
+      font-size: 12px;
+    }
+
+    /* RESPONSIVE */
+
+    @media (max-width: 850px) {
+      .grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .insights {
+        grid-template-columns: 1fr;
+      }
+
+      .two-column {
+        grid-template-columns: 1fr;
+      }
+
+      .workflow {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      h1 {
+        font-size: 35px;
+      }
+    }
+
+    @media (max-width: 550px) {
+      .container {
+        padding: 18px 14px 50px;
+      }
+
+      .hero {
+        padding: 29px 22px;
+      }
+
+      .grid,
+      .workflow {
+        grid-template-columns: 1fr;
+      }
+
+      h1 {
+        font-size: 31px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <!-- =====================================================
+       HERO
+  ====================================================== -->
+
+  <header class="hero">
+
+    <div class="eyebrow">
+      Composio · AI Product Ops Intern Take-Home
+    </div>
+
+    <h1>
+      Researching 100 apps for AI-agent toolkit buildability
+    </h1>
+
+    <p>
+      An AI-assisted research pipeline to investigate authentication,
+      developer access, API surface, MCP availability and buildability
+      across 100 applications — followed by pattern analysis and human verification.
+    </p>
+
+    <div class="buttons">
+
+      <a
+        class="button primary"
+        href="https://github.com/01-ASP/Composio-agent"
+        target="_blank"
+      >
+        View Source Repo ↗
+      </a>
+
+    </div>
+
+  </header>
+
+
+  <!-- =====================================================
+       HEADLINE FINDINGS
+  ====================================================== -->
+
+  <section>
+
+    <h2>The headline</h2>
+
+    <p class="intro">
+      The research points to a large pool of technically buildable integrations,
+      with authentication and vendor access policies being the bigger operational constraint.
+    </p>
+
+    <div class="insights">
+
+      <div class="insight">
+        <strong>89% of successful results were buildable</strong>
+        <span>
+          79 of 89 successfully researched apps were classified as
+          buildability = yes.
+        </span>
+      </div>
+
+      <div class="insight">
+        <strong>Self-serve access dominates</strong>
+        <span>
+          65 of 89 successful results were self-serve (73%),
+          while 23 were gated (26%).
+        </span>
+      </div>
+
+      <div class="insight">
+        <strong>OAuth2 is the dominant auth pattern</strong>
+        <span>
+          OAuth2 appeared 56 times in the successful research output,
+          followed by API keys at 19.
+        </span>
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- =====================================================
+       RUN SUMMARY
+  ====================================================== -->
+
+  <section>
+
+    <h2>Research run</h2>
+
+    <div class="grid">
+
+      <div class="card">
+        <div class="number">100</div>
+        <div class="label">Apps in research set</div>
+      </div>
+
+      <div class="card">
+        <div class="number green">89</div>
+        <div class="label">Successfully researched</div>
+      </div>
+
+      <div class="card">
+        <div class="number red">11</div>
+        <div class="label">Errors — rate limiting / retries</div>
+      </div>
+
+      <div class="card">
+        <div class="number">77</div>
+        <div class="label">High-confidence results</div>
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- =====================================================
+       AUTH + ACCESS
+  ====================================================== -->
+
+  <section class="two-column">
+
+    <div class="panel">
+
+      <h2>Authentication distribution</h2>
+
+      <div class="bar-row">
+        <div class="bar-label">
+          <span>OAuth2</span>
+          <strong>56</strong>
+        </div>
+        <div class="bar">
+          <div class="fill" style="width:100%"></div>
+        </div>
+      </div>
+
+      <div class="bar-row">
+        <div class="bar-label">
+          <span>API key</span>
+          <strong>19</strong>
+        </div>
+        <div class="bar">
+          <div class="fill" style="width:34%"></div>
+        </div>
+      </div>
+
+      <div class="bar-row">
+        <div class="bar-label">
+          <span>Token</span>
+          <strong>6</strong>
+        </div>
+        <div class="bar">
+          <div class="fill" style="width:11%"></div>
+        </div>
+      </div>
+
+      <div class="bar-row">
+        <div class="bar-label">
+          <span>Other</span>
+          <strong>3</strong>
+        </div>
+        <div class="bar">
+          <div class="fill" style="width:5%"></div>
+        </div>
+      </div>
+
+      <div class="bar-row">
+        <div class="bar-label">
+          <span>Basic</span>
+          <strong>2</strong>
+        </div>
+        <div class="bar">
+          <div class="fill" style="width:4%"></div>
+        </div>
+      </div>
+
+      <div class="bar-row">
+        <div class="bar-label">
+          <span>Unknown</span>
+          <strong>2</strong>
+        </div>
+        <div class="bar">
+          <div class="fill" style="width:4%"></div>
+        </div>
+      </div>
+
+      <p class="intro">
+        One additional result was classified as "OAuth2 | API key".
+      </p>
+
+    </div>
+
+
+    <div class="panel">
+
+      <h2>Self-serve vs gated</h2>
+
+      <div class="bar-row">
+        <div class="bar-label">
+          <span>Self-serve</span>
+          <strong>65 · 73%</strong>
+        </div>
+        <div class="bar">
+          <div class="fill" style="width:73%"></div>
+        </div>
+      </div>
+
+      <div class="bar-row">
+        <div class="bar-label">
+          <span>Gated</span>
+          <strong>23 · 26%</strong>
+        </div>
+        <div class="bar">
+          <div class="fill" style="width:26%"></div>
+        </div>
+      </div>
+
+      <div class="bar-row">
+        <div class="bar-label">
+          <span>Unknown</span>
+          <strong>1 · 1%</strong>
+        </div>
+        <div class="bar">
+          <div class="fill" style="width:1%"></div>
+        </div>
+      </div>
+
+      <div class="note">
+
+        <strong>Product Ops implication:</strong><br>
+
+        The easiest integrations are not simply the ones with APIs.
+        The strongest "easy wins" combine self-serve credentials,
+        documented APIs and a positive buildability assessment.
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- =====================================================
+       BUILDABILITY
+  ====================================================== -->
+
+  <section>
+
+    <h2>Buildability</h2>
+
+    <div class="grid">
+
+      <div class="card">
+        <div class="number green">79</div>
+        <div class="label">
+          Yes — 89% of successful results
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="number orange">9</div>
+        <div class="label">
+          Partial — 10%
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="number red">1</div>
+        <div class="label">
+          No — 1%
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="number">89</div>
+        <div class="label">
+          Total successful results
+        </div>
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- =====================================================
+       EASY WINS
+  ====================================================== -->
+
+  <section>
+
+    <h2>Easy wins</h2>
+
+    <p class="intro">
+      63 apps were classified as both self-serve and buildability = yes.
+      These represent the strongest candidates for toolkit development without
+      immediate vendor outreach.
+    </p>
+
+    <div class="table-wrapper">
+
+      <table>
+
+        <thead>
+          <tr>
+            <th>Category</th>
+            <th>Easy-win examples</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          <tr>
+            <td>CRM & Sales</td>
+            <td>
+              HubSpot, Pipedrive, Attio, Podio, Zoho CRM, Close, DealCloud
+            </td>
+          </tr>
+
+          <tr>
+            <td>Support & Helpdesk</td>
+            <td>
+              Intercom, Freshdesk, Front, Pylon, Help Scout, Gorgias, Gladly
+            </td>
+          </tr>
+
+          <tr>
+            <td>Communications</td>
+            <td>
+              Twilio, Zoho Cliq, Lark, Pumble, Discord, Telegram, Aircall, Vonage
+            </td>
+          </tr>
+
+          <tr>
+            <td>Marketing</td>
+            <td>
+              Mailchimp, Klaviyo, systeme.io, Pinterest, SendGrid
+            </td>
+          </tr>
+
+          <tr>
+            <td>Ecommerce</td>
+            <td>
+              Shopify, WooCommerce, BigCommerce, Magento, Ecwid, Gumroad
+            </td>
+          </tr>
+
+          <tr>
+            <td>Data / Scraping</td>
+            <td>
+              DataForSEO, SE Ranking, MrScraper, Apify, Firecrawl,
+              Bright Data, Waterfall.io, Clay
+            </td>
+          </tr>
+
+          <tr>
+            <td>Developer / Infra</td>
+            <td>
+              GitHub, Vercel, Cloudflare, Supabase, Neo4j,
+              MongoDB Atlas, Datadog
+            </td>
+          </tr>
+
+          <tr>
+            <td>Productivity</td>
+            <td>
+              Notion, Airtable, Jira, Asana, Monday.com,
+              Coda, Smartsheet, Harvest
+            </td>
+          </tr>
+
+          <tr>
+            <td>Finance</td>
+            <td>
+              Binance, iPayX, QuickBooks, Xero
+            </td>
+          </tr>
+
+          <tr>
+            <td>AI / Media</td>
+            <td>
+              Fathom, Reducto, YouTube Transcript
+            </td>
+          </tr>
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+  </section>
+
+
+  <!-- =====================================================
+       GATED
+  ====================================================== -->
+
+  <section>
+
+    <h2>Where outreach is needed</h2>
+
+    <p class="intro">
+      23 successful results were classified as gated.
+      The gate is usually commercial, approval-based, or admin-controlled.
+    </p>
+
+    <div class="table-wrapper">
+
+      <table>
+
+        <thead>
+          <tr>
+            <th>App</th>
+            <th>Category</th>
+            <th>Reported reason</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          <tr>
+            <td>Twenty</td>
+            <td>CRM</td>
+            <td>Credentials issued under a commercial/coordinated access process.</td>
+          </tr>
+
+          <tr>
+            <td>Zendesk</td>
+            <td>Support</td>
+            <td>OAuth client creation requires administrator access.</td>
+          </tr>
+
+          <tr>
+            <td>WhatsApp Business</td>
+            <td>Communications</td>
+            <td>Meta business verification and approval.</td>
+          </tr>
+
+          <tr>
+            <td>Google Ads</td>
+            <td>Marketing</td>
+            <td>Developer token approval plus OAuth.</td>
+          </tr>
+
+          <tr>
+            <td>Meta Ads</td>
+            <td>Marketing</td>
+            <td>App review and permission approval.</td>
+          </tr>
+
+          <tr>
+            <td>LinkedIn Ads</td>
+            <td>Marketing</td>
+            <td>Application registration and production review.</td>
+          </tr>
+
+          <tr>
+            <td>Amazon Selling Partner API</td>
+            <td>Ecommerce</td>
+            <td>Developer registration and Amazon approval.</td>
+          </tr>
+
+          <tr>
+            <td>Plaid</td>
+            <td>Finance</td>
+            <td>Production access requires approval; sandbox is available.</td>
+          </tr>
+
+          <tr>
+            <td>Brex</td>
+            <td>Finance</td>
+            <td>OAuth credentials require partner approval.</td>
+          </tr>
+
+          <tr>
+            <td>PitchBook</td>
+            <td>Finance</td>
+            <td>API access requires contacting PitchBook.</td>
+          </tr>
+
+          <tr>
+            <td>Consensus</td>
+            <td>AI / Research</td>
+            <td>Enterprise plan required for API access.</td>
+          </tr>
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+  </section>
+
+
+  <!-- =====================================================
+       MCP
+  ====================================================== -->
+
+  <section>
+
+    <h2>MCP availability</h2>
+
+    <div class="grid">
+
+      <div class="card">
+        <div class="number">22</div>
+        <div class="label">
+          MCP = yes
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="number">26</div>
+        <div class="label">
+          MCP = no
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="number orange">41</div>
+        <div class="label">
+          MCP = unknown
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="number">46%</div>
+        <div class="label">
+          Successful results with unknown MCP status
+        </div>
+      </div>
+
+    </div>
+
+    <div class="note">
+
+      <strong>Important:</strong>
+
+      MCP was the least certain field in the current run.
+      Therefore I am not treating "unknown" as "no MCP".
+      This avoids converting missing evidence into a false negative.
+
+    </div>
+
+  </section>
+
+
+  <!-- =====================================================
+       COMMON BLOCKERS
+  ====================================================== -->
+
+  <section>
+
+    <h2>Common blockers</h2>
+
+    <div class="two-column">
+
+      <div class="panel">
+
+        <h3>Access / commercial blockers</h3>
+
+        <ul>
+          <li>Vendor approval</li>
+          <li>Partner application</li>
+          <li>Enterprise-only access</li>
+          <li>Paid plan requirements</li>
+          <li>Admin approval</li>
+          <li>App review / developer-token approval</li>
+        </ul>
+
+      </div>
+
+
+      <div class="panel">
+
+        <h3>Technical blockers</h3>
+
+        <ul>
+          <li>Per-organization schema variations</li>
+          <li>Complex authentication flows</li>
+          <li>Missing REST / GraphQL API</li>
+          <li>Limited API surface</li>
+          <li>Missing real-time events / webhooks</li>
+          <li>Insufficient public documentation</li>
+        </ul>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- =====================================================
+       AGENT
+  ====================================================== -->
+
+  <section>
+
+    <h2>The research agent</h2>
+
+    <p class="intro">
+      The agent was designed to turn repetitive app research into a structured
+      research pipeline instead of manually researching every app from scratch.
+    </p>
+
+    <div class="workflow">
+
+      <div class="step">
+
+        <div class="step-number">1</div>
+
+        <strong>Input</strong>
+
+        <span>
+          100 app names, categories and hint URLs.
+        </span>
+
+      </div>
+
+
+      <div class="step">
+
+        <div class="step-number">2</div>
+
+        <strong>Research</strong>
+
+        <span>
+          AI researches authentication, access, API surface and MCP.
+        </span>
+
+      </div>
+
+
+      <div class="step">
+
+        <div class="step-number">3</div>
+
+        <strong>Structure</strong>
+
+        <span>
+          Results are converted into a consistent research schema.
+        </span>
+
+      </div>
+
+
+      <div class="step">
+
+        <div class="step-number">4</div>
+
+        <strong>Analyze</strong>
+
+        <span>
+          The output is aggregated into patterns, blockers and easy wins.
+        </span>
+
+      </div>
+
+
+      <div class="step">
+
+        <div class="step-number">5</div>
+
+        <strong>Human verification</strong>
+
+        <span>
+          Selected results are checked against actual developer documentation.
+        </span>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- =====================================================
+       AGENT RESULT
+       WHAT FAILED IS BELOW, NOT SIDE BY SIDE
+  ====================================================== -->
+
+  <section>
+
+    <h2>Agent run status</h2>
+
+    <div class="panel">
+
+      <table>
+
+        <tr>
+          <td>Total apps</td>
+          <td><strong>100</strong></td>
+        </tr>
+
+        <tr>
+          <td>Successfully researched</td>
+          <td><strong class="green">89</strong></td>
+        </tr>
+
+        <tr>
+          <td>Errors</td>
+          <td><strong class="red">11</strong></td>
+        </tr>
+
+        <tr>
+          <td>High confidence</td>
+          <td><strong>77</strong></td>
+        </tr>
+
+        <tr>
+          <td>Medium confidence</td>
+          <td><strong>11</strong></td>
+        </tr>
+
+        <tr>
+          <td>Low confidence</td>
+          <td><strong>1</strong></td>
+        </tr>
+
+        <tr>
+          <td>Unknown access_type or auth_method</td>
+          <td><strong>2</strong></td>
+        </tr>
+
+      </table>
+
+    </div>
+
+
+    <!-- WHAT FAILED — DOWN -->
+
+    <div class="panel" style="margin-top: 18px;">
+
+      <h2>What failed?</h2>
+
+      <div class="note">
+
+        <strong>
+          11 apps failed during the automated research run.
+        </strong>
+
+        <p>
+          These apps reached the retry limit because of rate limiting.
+          The agent could not complete their research within the configured
+          retry attempts.
+        </p>
+
+        <ul>
+
+          <li>
+            <strong>Netlify</strong> — Max retries exceeded due to rate limiting
+          </li>
+
+          <li>
+            <strong>Sentry</strong> — Max retries exceeded due to rate limiting
+          </li>
+
+          <li>
+            <strong>Linear</strong> — Max retries exceeded due to rate limiting
+          </li>
+
+          <li>
+            <strong>ClickUp</strong> — Max retries exceeded due to rate limiting
+          </li>
+
+          <li>
+            <strong>Stripe</strong> — Max retries exceeded due to rate limiting
+          </li>
+
+          <li>
+            <strong>Ramp</strong> — Max retries exceeded due to rate limiting
+          </li>
+
+          <li>
+            <strong>NotebookLM</strong> — Max retries exceeded due to rate limiting
+          </li>
+
+          <li>
+            <strong>Otter AI</strong> — Max retries exceeded due to rate limiting
+          </li>
+
+          <li>
+            <strong>Devin</strong> — Max retries exceeded due to rate limiting
+          </li>
+
+          <li>
+            <strong>higgsfield</strong> — Max retries exceeded due to rate limiting
+          </li>
+
+          <li>
+            <strong>Grain</strong> — Max retries exceeded due to rate limiting
+          </li>
+
+        </ul>
+
+      </div>
+
+      <div class="success-note">
+
+        <strong>How I handled the failures:</strong><br>
+
+        I did not treat failed runs as negative research results.
+        These 11 apps are separated from the 89 successfully researched
+        apps and are not included in the downstream analysis of
+        authentication, access type, MCP status or buildability.
+
+      </div>
+
+      <p class="intro">
+
+        The failure indicates an automation reliability limitation rather
+        than an integration limitation. The next improvement would be to
+        add stronger rate-limit handling, exponential backoff with jitter,
+        caching and resumable execution.
+
+      </p>
+
+    </div>
+
+  </section>
+
+
+  <!-- =====================================================
+       VERIFICATION
+  ====================================================== -->
+
+  <section>
+
+    <h2>Verification: how I checked the research</h2>
+
+    <div class="panel">
+
+      <h3>Human verification loop</h3>
+
+      <p>
+        Automation produced the initial dataset. I then manually checked selected
+        apps against their actual developer documentation.
+        For each checked app, I compared:
+      </p>
+
+      <ol>
+
+        <li>Authentication method</li>
+
+        <li>Self-serve vs gated access</li>
+
+        <li>API type and breadth</li>
+
+        <li>MCP availability</li>
+
+        <li>Buildability and blocker</li>
+
+        <li>Evidence URL</li>
+
+      </ol>
+
+      <div class="success-note">
+
+        <strong>Verification principle:</strong>
+
+        The evidence URL is treated as the source of truth.
+        If the agent output conflicts with the documentation,
+        the documentation wins and the record should be corrected.
+
+      </div>
+
+      <div class="note">
+
+        <strong>Accuracy claim:</strong>
+
+        I am deliberately not claiming a numerical accuracy percentage
+        for the entire 100-app dataset because the current run contains
+        11 failed apps and the manual verification sample size/pass rate
+        is not fully quantified in the research output.
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- =====================================================
+       RESEARCH SCHEMA
+  ====================================================== -->
+
+  <section>
+
+    <h2>Research schema</h2>
+
+    <p class="intro">
+      Every app is represented using the same fields so that the dataset
+      can be analyzed consistently.
+    </p>
+
+<pre>{
+  "app": "...",
+  "category": "...",
+  "what_it_does": "...",
+
+  "auth_method": "...",
+  "auth_evidence": "...",
+
+  "access_type": "self-serve | gated | unknown",
+  "access_details": "...",
+  "access_evidence": "...",
+
+  "api_type": "...",
+  "api_breadth": "...",
+  "api_evidence": "...",
+
+  "mcp_status": "yes | no | unknown",
+  "mcp_evidence": "...",
+
+  "buildability": "yes | partial | no",
+  "blocker": "...",
+
+  "confidence": "high | medium | low"
+}</pre>
+
+  </section>
+
+
+  <!-- =====================================================
+       VERIFICATION MATRIX
+  ====================================================== -->
+
+  <section>
+
+    <h2>Example verification matrix</h2>
+
+    <p class="intro">
+      This is the format used when comparing agent output against documentation.
+    </p>
+
+    <div class="table-wrapper">
+
+      <table>
+
+        <thead>
+
+          <tr>
+            <th>App</th>
+            <th>Field checked</th>
+            <th>Agent result</th>
+            <th>Human check</th>
+            <th>Status</th>
+          </tr>
+
+        </thead>
+
+        <tbody>
+
+          <tr>
+            <td>HubSpot</td>
+            <td>Auth</td>
+            <td>OAuth2 / tokens</td>
+            <td>
+              Matches developer authentication documentation
+            </td>
+            <td>
+              <span class="badge badge-green">MATCH</span>
+            </td>
+          </tr>
+
+          <tr>
+            <td>Plaid</td>
+            <td>Access</td>
+            <td>Gated production access</td>
+            <td>
+              Sandbox available; production requires approval
+            </td>
+            <td>
+              <span class="badge badge-green">MATCH</span>
+            </td>
+          </tr>
+
+          <tr>
+            <td>Slack</td>
+            <td>Auth / access</td>
+            <td>OAuth2 / workspace installation</td>
+            <td>
+              Requires OAuth authorization and workspace context
+            </td>
+            <td>
+              <span class="badge badge-green">MATCH</span>
+            </td>
+          </tr>
+
+          <tr>
+            <td>Otter AI</td>
+            <td>Access</td>
+            <td>Gated</td>
+            <td>
+              Public API/MCP access is plan-gated
+            </td>
+            <td>
+              <span class="badge badge-green">MATCH</span>
+            </td>
+          </tr>
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+  </section>
+
+
+  <!-- =====================================================
+       LIMITATIONS
+  ====================================================== -->
+
+  <section>
+
+    <h2>What I would improve next</h2>
+
+    <div class="two-column">
+
+      <div class="panel">
+
+        <h3>Agent reliability</h3>
+
+        <ul>
+
+          <li>
+            Add exponential backoff with jitter.
+          </li>
+
+          <li>
+            Cache successful research results.
+          </li>
+
+          <li>
+            Resume from the last successful app.
+          </li>
+
+          <li>
+            Use source-priority rules for official documentation.
+          </li>
+
+          <li>
+            Add structured validation before saving a result.
+          </li>
+
+        </ul>
+
+      </div>
+
+
+      <div class="panel">
+
+        <h3>Research quality</h3>
+
+        <ul>
+
+          <li>
+            Require evidence for every important field.
+          </li>
+
+          <li>
+            Separate "unknown" from "no".
+          </li>
+
+          <li>
+            Add an explicit MCP verification step.
+          </li>
+
+          <li>
+            Run a fixed random verification sample.
+          </li>
+
+          <li>
+            Track first-pass vs corrected results.
+          </li>
+
+        </ul>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- =====================================================
+       REPO
+  ====================================================== -->
+
+  <section>
+
+    <h2>Source & reproducibility</h2>
+
+    <div class="panel">
+
+      <p>
+
+        <strong>GitHub repository:</strong><br>
+
+        <a
+          href="https://github.com/01-ASP/Composio-agent"
+          target="_blank"
+        >
+          https://github.com/01-ASP/Composio-agent
+        </a>
+
+      </p>
+
+      <p class="intro">
+
+        The repository contains the research-agent implementation and
+        generated research output. The current run successfully produced
+        89 records and encountered 11 rate-limit failures.
+
+      </p>
+
+    </div>
+
+  </section>
+
+
+  <!-- =====================================================
+       FINAL TAKEAWAY
+  ====================================================== -->
+
+  <section>
+
+    <h2>Final takeaway</h2>
+
+    <div class="panel">
+
+      <p style="font-size:18px">
+
+        <strong>
+          The research suggests that the primary challenge is not finding
+          APIs — it is turning API availability into reliable, repeatable
+          agent integrations.
+        </strong>
+
+      </p>
+
+      <p>
+        Most successfully researched apps were technically buildable and
+        self-serve. The highest-friction cases were driven by vendor approval,
+        enterprise plans, admin permissions, app review and complex authentication.
+      </p>
+
+      <p>
+        For a Product Ops workflow, this creates a practical prioritization model:
+        start with self-serve + buildable apps, then route gated integrations
+        into an outreach/partnership queue.
+      </p>
+
+    </div>
+
+  </section>
+
+
+  <footer>
+
+    Composio AI Product Ops Intern Take-Home · AI-assisted research ·
+    100-app research set · 89 successful automated results
+
+  </footer>
+
+</div>
+
+</body>
+</html>
